@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHS — Agência Digital</title>
+  <link rel="icon" type="image/svg+xml" href="GHS FAVICONBRANCO.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Three.js canvas — fixed background layer */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10, 10, 10, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 0.5px solid rgba(201, 168, 76, 0.45);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: #f5f5f5;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .btn-nav {
+      padding: 9px 20px;
+      background: #c9a84c;
+      border: 1px solid #c9a84c;
+      border-radius: 6px;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      color: #0a0a0a !important;
+      letter-spacing: 0.03em !important;
+      transition: background 0.2s ease !important;
+    }
+
+    .btn-nav:hover {
+      background: #b8963e !important;
+      border-color: #b8963e !important;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    /* Text block at the bottom of the hero */
+    .hero-content {
+      position: absolute;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: auto;
+      width: 90%;
+      max-width: 680px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.875rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #f5f5f5;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
+      font-weight: 400;
+      color: #c9a84c;
+      letter-spacing: 0.01em;
+      margin-bottom: 36px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      padding: 15px 44px;
+      background: #c9a84c;
+      color: #0a0a0a;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-cta:hover {
+      background: #b8963e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+    }
+
+    /* ── Scroll arrow ── */
+    .scroll-arrow {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: arrowBounce 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .scroll-arrow svg {
+      display: block;
+      width: 24px;
+      height: 14px;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0);   opacity: 0.35; }
+      50%       { transform: translateX(-50%) translateY(8px); opacity: 0.75; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child) { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="GHS LOGOBRANCO.svg" alt="GHS" height="52" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Cases</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contato</a></li>
+    <li><a href="#" class="btn-nav">Falar com especialista</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content">
+    <a href="#" class="btn-cta">Começar agora</a>
+  </div>
+
+  <div class="scroll-arrow">
+    <svg viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 1L12 13L23 1" stroke="white" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ── Three.js ── -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three.js-master/build/three.module.js",
+    "three/addons/": "./three.js-master/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader }     from 'three/addons/loaders/SVGLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ── Renderer ── */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x0a0a0a, 1);
+document.body.appendChild(renderer.domElement);
+
+/* ── Scene & Camera ── */
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.01, 500);
+camera.position.set(0, 0, 6);
+
+/* ── OrbitControls ── */
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping   = true;
+controls.dampingFactor   = 0.06;
+controls.autoRotate      = true;
+controls.autoRotateSpeed = 0.5;
+controls.enableZoom      = false;
+
+/* ── Stars (particle system) ── */
+const STAR_COUNT = 1600;
+const starPos    = new Float32Array(STAR_COUNT * 3);
+for (let i = 0; i < STAR_COUNT * 3; i += 3) {
+  starPos[i]     = (Math.random() - 0.5) * 300;
+  starPos[i + 1] = (Math.random() - 0.5) * 300;
+  starPos[i + 2] = (Math.random() - 0.5) * 200 - 40; // spread behind the logo
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({
+  color:           0xc9a84c,
+  size:            0.1,
+  sizeAttenuation: true,
+  transparent:     true,
+  opacity:         0.3,
+})));
+
+/* ── Lighting — dark object on dark background ──
+   Strategy: low ambient so shadow faces blend with bg, strong key+fill
+   to illuminate the bevel faces and reveal the 3D form */
+scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+
+// Key: warm white — aquece o ouro e cria especular brilhante nos bevels
+const dirKey = new THREE.DirectionalLight(0xfff8e8, 3.5);
+dirKey.position.set(2, 4, 5);
+scene.add(dirKey);
+
+// Fill: azul frio — contraste complementar com o ouro, profundidade lateral
+const dirFill = new THREE.DirectionalLight(0x6699ff, 1.5);
+dirFill.position.set(-4, 0, 3);
+scene.add(dirFill);
+
+// Rim: azul traseiro — silhueta de luz separa o logo do fundo escuro
+const dirRim = new THREE.DirectionalLight(0x4466cc, 1.0);
+dirRim.position.set(0, -2, -5);
+scene.add(dirRim);
+
+/* ── Material — matte black ── */
+const material = new THREE.MeshStandardMaterial({
+  color:     0xcc5500,
+  metalness: 0.9,
+  roughness: 0.1,
+});
+
+/* ── Logo position: alinha à direita do frustum, responsivo ── */
+let logoPivot = null;
+function updateLogoPosition() {
+  if (!logoPivot) return;
+  const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  const halfW = halfH * camera.aspect;
+  logoPivot.position.x = halfW - 1.9 - 0.3;
+  // Orbitar em torno do logo, não do centro da cena
+  controls.target.set(logoPivot.position.x, logoPivot.position.y, 0);
+  controls.update();
+}
+
+/* ── SVGLoader → ExtrudeGeometry ── */
+const loader = new SVGLoader();
+loader.load('GHS LOGO.svg', (data) => {
+  const extrudeSettings = {
+    depth:          800,
+    bevelEnabled:   true,
+    bevelThickness: 55,
+    bevelSize:      35,
+    bevelSegments:  8,
+    curveSegments:  64,
+  };
+
+  const group = new THREE.Group();
+  for (const path of data.paths) {
+    if (path.userData.style.fill === 'none') continue;
+    const shapes = SVGLoader.createShapes(path);
+    for (const shape of shapes) {
+      group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, extrudeSettings), material));
+    }
+  }
+
+  // Center bounding box at origin
+  const box    = new THREE.Box3().setFromObject(group);
+  const center = new THREE.Vector3();
+  const size   = new THREE.Vector3();
+  box.getCenter(center);
+  box.getSize(size);
+  group.position.set(-center.x, -center.y, -center.z);
+
+  const pivot = new THREE.Group();
+  pivot.add(group);
+
+  const fitScale = 3.8 / Math.max(size.x, size.y);
+  pivot.scale.set(fitScale, -fitScale, fitScale);
+  pivot.position.y = 0;
+  logoPivot = pivot;
+  updateLogoPosition();
+  scene.add(pivot);
+});
+
+/* ── Resize ── */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  updateLogoPosition();
+});
+
+/* ── Render loop ── */
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>
